@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/1.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #222;
+            color: white;
+            text-align: center;
+        }
+
+        .arena {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .player-box {
+            width: 40%;
+        }
+
+        .health-bar {
+            width: 100%;
+            height: 25px;
+            background: #444;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .health {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, lime, green);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        /* ============================
+            STAMINA BAR
+        ============================ */
+        .stamina-bar {
+            width: 100%;
+            height: 15px;
+            background: #333;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+
+        .stamina {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, cyan, blue);
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        /* ============================
+            ANIMASI SHAKE
+        ============================ */
+        .shake {
+            animation: shakeAnim 0.4s;
+        }
+
+        @keyframes shakeAnim {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            50% { transform: translateX(15px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* ============================
+            FLASH HIT EFFECT
+        ============================ */
+        .flash {
+            animation: flashHit 0.2s linear;
+        }
+        @keyframes flashHit {
+            0% { filter: brightness(3); }
+            100% { filter: brightness(1); }
+        }
+
+        /* ============================
+            BLOOD SPLASH
+        ============================ */
+        .blood {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            background: url('https://i.ibb.co/Z6PFRqQ/blood.png');
+            background-size: cover;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            animation: bloodAnim 0.4s ease-out;
+        }
+
+        @keyframes bloodAnim {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+        }
+
+        /* ============================
+            ULTIMATE EFFECT
+        ============================ */
+        .ultimate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,0,0.6), rgba(255,0,0,0.4), rgba(0,0,0,0.9));
+            animation: ultiAnim 0.7s ease-out;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes ultiAnim {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(1); }
+        }
+
+        /* AUTO BATTLE BUTTON */
+        #autoBtn {
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 10px;
+            background: crimson;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .auto-on {
+            background: green !important;
+        }
+    </style>
+
+    <script>
+        window.onload = function() {
+            console.log(pemain1);
+            console.log(pemain2);
+
+            pemain1.makan(2);
+            pemain2.makan(3);
+        }
+    </script>
+</head>
+
+<body>
+
+<h1>⚔️ Battle Arena 1 vs 1 ⚔️</h1>
+
+<div class="arena">
+    <div class="player-box">
+        <h2>Andi</h2>
+        <div class="health-bar">
+            <div id="p1health" class="health"></div>
+        </div>
+
+        <!-- stamina -->
+        <div class="stamina-bar">
+            <div id="p1stamina" class="stamina"></div>
+        </div>
+    </div>
+
+    <div class="player-box">
+        <h2>Donny</h2>
+        <div class="health-bar">
+            <div id="p2health" class="health"></div>
+        </div>
+
+        <!-- stamina -->
+        <div class="stamina-bar">
+            <div id="p2stamina" class="stamina"></div>
+        </div>
+    </div>
+</div>
+
+<button id="p1attack">Andi Attack</button>
+<button id="p1eat">Andi Makan</button>
+
+<button id="p2eat">Donny Makan</button>
+<button id="p2attack">Donny Attack</button>  
+<br><br>
+
+<button id="autoBtn">AUTO BATTLE</button>
+
+<br><br>
+
+<button id="ultiBtn" style="padding:14px 20px; font-size:20px;">ULTIMATE</button>
+
+<h2 id="status"></h2>
+
+<!-- Efek darah -->
+<div id="bloodEffect"></div>
+
+<!-- ultimate layer -->
+<div id="ultimateLayer"></div>
+
+<script src="game.js"></script>
+
+</body>
+</html>

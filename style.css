@@ -1,0 +1,168 @@
+/* ============================
+    GLOBAL
+============================ */
+body {
+    font-family: Arial;
+    background: #222;
+    color: white;
+    text-align: center;
+}
+
+/* ============================
+    ARENA LAYOUT
+============================ */
+.arena {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.player-box {
+    width: 40%;
+    position: relative;
+}
+
+/* ============================
+    HEALTH BAR
+============================ */
+.health-bar {
+    width: 100%;
+    height: 25px;
+    background: #444;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.health {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, lime, green);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* ============================
+    STAMINA BAR
+============================ */
+.stamina-bar {
+    width: 100%;
+    height: 15px;
+    background: #333;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.stamina {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, cyan, blue);
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+/* ============================
+    SHAKE DAMAGE ANIMATION
+============================ */
+.shake {
+    animation: shakeAnim 0.4s;
+}
+
+@keyframes shakeAnim {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-15px); }
+    50% { transform: translateX(15px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+/* ============================
+    FLASH HIT EFFECT
+============================ */
+.flash {
+    animation: flashHit 0.2s linear;
+}
+
+@keyframes flashHit {
+    0% { filter: brightness(3); }
+    100% { filter: brightness(1); }
+}
+
+/* ============================
+    BLOOD SPLASH EFFECT
+============================ */
+.blood {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    background: url('https://i.ibb.co/Z6PFRqQ/blood.png');
+    background-size: cover;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    animation: bloodAnim 0.4s ease-out;
+}
+
+@keyframes bloodAnim {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* ============================
+    ULTIMATE EFFECT SCREEN
+============================ */
+.ultimate {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,0,0.6), rgba(255,0,0,0.4), rgba(0,0,0,0.9));
+    animation: ultiAnim 0.7s ease-out;
+    pointer-events: none;
+    opacity: 0;
+}
+
+@keyframes ultiAnim {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* ============================
+    BUTTONS
+============================ */
+button {
+    padding: 12px 18px;
+    margin: 5px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #555;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #777;
+}
+
+#autoBtn {
+    background: crimson;
+}
+
+.auto-on {
+    background: green !important;
+}
+
+/* ULTIMATE BUTTON */
+#ultiBtn {
+    background: gold;
+    padding: 14px 22px;
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
